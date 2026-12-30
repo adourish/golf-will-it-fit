@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will it fit? Golf GTI and Golf R, back seats down</title>
+<style>
+:root{--cyan:#1fa8bb;--cyan-ink:#93d0d9;--yellow:#c9a12a;--yellow-ink:#d8c68a;--magenta:#bd3a9f;--magenta-ink:#d9a4cc;--ink:#c0ccd6;--dim:#7d8e9e;--night:#000;--panel:#05090d;--line:#6c809247}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0}h2{font-size:1.1rem;margin:24px 0 8px;color:var(--cyan-ink)}
+p{margin:8px 0}.dim{color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+#stage{height:460px;perspective:1400px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;overflow:hidden}
+#world{position:relative;transform-style:preserve-3d;width:0;height:0}
+.box{position:absolute;transform-style:preserve-3d}
+.face{position:absolute;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:12px}
+.car .face{border-color:var(--cyan);color:var(--cyan-ink);background:rgba(31,168,187,.06)}
+.body .face{border:1px solid var(--dim);background:rgba(125,142,158,.04)}
+.seat .face{border:1px solid var(--dim);background:rgba(125,142,158,.18)}
+.pn{position:absolute;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim)}
+.bodyp,.roofp{background:rgba(22,26,32,.55);border:1px solid rgba(150,165,180,.55)}
+.glassp{background:rgba(120,170,200,.14);border:1px solid rgba(150,165,180,.5)}
+.sidep{background:linear-gradient(#2a3038,#0c0f13);opacity:.6}
+.sidep .glass{background:rgba(150,200,230,.45)}.sidep .pillar{background:#0c0f13}
+.lamp{background:#b3202c;border:1px solid #e8a0a6}.pipe{background:#9aa3ad;border-radius:40%}
+.wheel{position:absolute;border-radius:50%;border:6px solid #111;outline:1px solid #8a96a2;background:repeating-conic-gradient(#c9d0d6 0 14deg,#15181c 14deg 36deg,#c9d0d6 36deg 50deg,#15181c 50deg 72deg)}
+.item.ok .face{border-color:var(--yellow);background:rgba(201,161,42,.28);color:var(--yellow-ink)}
+.item.bad .face{border-color:var(--magenta);border-style:dashed;background:rgba(189,58,159,.25);color:var(--magenta-ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:flex;flex-direction:column;font-size:14px;gap:4px}
+input{width:96px;min-height:44px;background:#000;color:var(--ink);border:1px solid var(--dim);border-radius:10px;padding:0 10px;font:inherit}
+button{min-height:44px;border-radius:8px;border:1px solid var(--cyan);background:transparent;color:var(--cyan-ink);padding:0 12px;font:inherit;cursor:pointer}
+button:focus,input:focus{outline:2px solid var(--cyan);outline-offset:2px}
+#verdict{font-size:1.15rem;margin:12px 0;padding:10px 12px;border-radius:10px;border:2px solid}
+#verdict.ok{border-color:var(--yellow);color:var(--yellow-ink)}
+#verdict.bad{border-color:var(--magenta);border-style:dashed;color:var(--magenta-ink)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:400;font-size:14px}
+a{color:var(--cyan-ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Will it fit? Golf GTI and Golf R, back seats down</h1>
+<p class="dim">Both 2018 cars have the same body, so the same space. Sizes are shown in inches and centimetres. Drag the picture to turn it.</p>
+
+<div class="card">
+  <div id="stage"><div id="world"></div></div>
+  <p class="dim">The car is drawn as a black 2018 Golf R, seen from behind with the hatch open and the back seats folded. Cyan frame: the load space, hatch end towards you. Filled block: your item, laid the best way.</p>
+  <div class="row"><button id="carbtn" aria-pressed="true">Hide the car</button></div>
+  <div id="verdict"></div>
+  <div class="row"><button id="unitbtn">Type sizes in centimetres</button></div>
+  <div class="row">
+    <label>Height (standing up)<input id="h" type="number" value="48" min="1" step="0.5"></label>
+    <label>Width<input id="w" type="number" value="34" min="1" step="0.5"></label>
+    <label>Depth<input id="d" type="number" value="12" min="1" step="0.5"></label>
+  </div>
+  <h2>Try a common size</h2>
+  <div class="row" id="presets"></div>
+</div>
+
+<h2>The load space, back seats folded</h2>
+<table>
+<tr><th>Measure</th><th>Inches</th><th>Centimetres</th><th>How sure</th></tr>
+<tr><td>Floor length, hatch to the backs of the front seats</td><td>59.5</td><td>151</td><td>Measured drawing says 151 cm. The maker says 61 (1,558 mm). The lower one is used here. Sliding the front seats forward gives more</td></tr>
+<tr><td>Narrowest width, between the wheel arches</td><td>39.5</td><td>100</td><td>Two sources agree within a tenth of an inch</td></tr>
+<tr><td>Hatch opening width</td><td>40</td><td>102</td><td>Published (1,023 mm)</td></tr>
+<tr><td>Height, floor to the top of the hatch opening</td><td>27.5</td><td>70</td><td>Measured drawing (70 cm). An earlier source said 26.5</td></tr>
+<tr><td>Floor length with back seats up</td><td>33</td><td>84</td><td>Published (839 mm)</td></tr>
+<tr><td>Lift-over height from the ground</td><td>26</td><td>66</td><td>Published (665 mm)</td></tr>
+</table>
+<p class="dim">Golf R: the four-wheel-drive parts sit under the floor, so the floor cannot drop to the lower setting. With the seats folded you use the upper setting anyway, so the space is the same. In the GTI the lower setting gives up to 6 inches (15 cm) more height, but only in the back 30 inches (75 cm).</p>
+<p><b>A known fit:</b> a 2 by 4 IKEA cube shelf (58 × 30.5 × 15.5 inches, or 147 × 77 × 39 cm) has been carried in a Golf R lying on its back, long way forward, with the hatch closed size limit of 58 inches (147 cm) matching that length.</p>
+<h2>Three size limits</h2>
+<table>
+<tr><th>How it rides</th><th>Biggest shelf, inches (height × width × depth)</th><th>Centimetres</th></tr>
+<tr><td>Hatch closed, lying on its back</td><td>58 × 38 × 26</td><td>147 × 97 × 66</td></tr>
+<tr><td>Hatch closed, both front seats slid forward a little</td><td>about 61 × 38 × 26</td><td>about 155 × 97 × 66</td></tr>
+<tr><td>Hatch closed, front passenger seat slid right forward and tipped (a guess, try it first)</td><td>about 68 × 38 × 20</td><td>about 173 × 97 × 51</td></tr>
+<tr><td>Hatch open and tied down, end sticking out up to a foot</td><td>about 71 × 38 × 26</td><td>about 180 × 97 × 66</td></tr>
+</table>
+<p class="dim">These leave about an inch (2 to 3 cm) of room each way. Wrap the shelf in a blanket; that needs the room.</p>
+<h2>Where the sizes come from</h2>
+<p class="dim">Measure your own car before you buy anything. These figures are from:</p>
+<ul class="dim">
+<li><a href="https://kofferraum.org/en-us/trunk-dimensions/volkswagen/golf-mk7/">kofferraum.org, Golf Mk7 boot dimensions</a> (the measured drawing)</li>
+<li><a href="https://www.volkswagen-newsroom.com/en/new-golf-gti-international-press-presentation-2976/new-golf-gti-interior-ergonomics-and-configuration-3006">Volkswagen newsroom, Golf GTI interior</a></li>
+<li><a href="https://www.angurten.de/is/abmessungen/1471-vw-golf-vii-r">angurten.de, Golf VII R dimensions</a></li>
+<li><a href="https://carwiki.de/vw-golf-7-kofferraumvolumen/">carwiki.de, Golf 7 boot sizes</a></li>
+</ul>
+<p class="dim">Not made by or linked to Volkswagen. A rough guide only.</p>
+</main>
+<script>
+const CAR={L:59.5,W:39.5,H:27.5}, OUT=12;let S=2.7,showCar=true;
+const PRE=[["IKEA cube shelf, 2 by 4 (a known fit)",58,30.5,15.5],["Small bookcase",36,30,12],["Barrister, 3 sections",48,34,12],["Barrister, 4 sections",60,34,13],["Tall bookcase",72,36,14],["Wide glass-front",60,48,15],["Secretary with top",84,40,22]];
+const world=document.getElementById("world");let rx=-22,ry=-35;
+function cuboid(cls,L,W,H,x,y,z,label){const b=document.createElement("div");b.className="box "+cls;
+  const l=L*S,w=W*S,h=H*S;
+  const f=(ww,hh,t,txt)=>{const e=document.createElement("div");e.className="face";e.style.cssText=`width:${ww}px;height:${hh}px;margin:${-hh/2}px 0 0 ${-ww/2}px;transform:${t}`;e.textContent=txt||"";b.appendChild(e)};
+  f(w,h,`translateZ(${l/2}px)`,label);f(w,h,`rotateY(180deg) translateZ(${l/2}px)`);
+  f(l,h,`rotateY(90deg) translateZ(${w/2}px)`);f(l,h,`rotateY(-90deg) translateZ(${w/2}px)`);
+  f(w,l,`rotateX(90deg) translateZ(${h/2}px)`);f(w,l,`rotateX(-90deg) translateZ(${h/2}px)`);
+  b.style.transform=`translate3d(${x*S}px,${-y*S}px,${z*S}px)`;world.appendChild(b)}
+
+// The car: a black 2018 Golf R, drawn from its side outline. zr = inches from the rear bumper, y = inches above the ground.
+const TOP=[[0,14],[0,30],[3,38],[12,55],[24,57.5],[78,57.5],[97,54],[121,38],[160,33],[168,26],[168,12]];
+const Y0=39.75, ZR=35;                       // middle height of the load space; rear bumper sits 35 in behind its middle
+function wz(zr){return (ZR-zr)*S} function wy(y){return -(y-Y0)*S}
+function panel(cls,z1,y1,z2,y2,W,x){const e=document.createElement("div");e.className="pn "+cls;
+  const dz=wz(z2)-wz(z1),dy=wy(y2)-wy(y1),len=Math.hypot(dz,dy),w=W*S;
+  e.style.cssText=`width:${w}px;height:${len}px;margin:${-len/2}px 0 0 ${-w/2}px;transform:translate3d(${(x||0)*S}px,${(wy(y1)+wy(y2))/2}px,${(wz(z1)+wz(z2))/2}px) rotateX(${Math.atan2(dz,dy)}rad)`;world.appendChild(e);return e}
+function side(x){const e=document.createElement("div");e.className="pn sidep";const w=168*S,h=60*S,P=(z,y)=>`${z*S}px ${(60-y)*S}px`;
+  const body=[[2,9],...TOP,[164,9],[150,9],[148,18],[141,25],[128,25],[121,18],[119,9],[47,9],[45,18],[38,25],[25,25],[18,18],[16,9]];
+  e.style.cssText=`width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;clip-path:polygon(${body.map(q=>P(q[0],q[1])).join(",")});transform:translate3d(${x*S}px,${wy(30)}px,${wz(84)}px) rotateY(90deg)`;
+  const g=document.createElement("div");g.className="glass";g.style.cssText=`position:absolute;inset:0;clip-path:polygon(${[[16,40],[22,54],[78,54.5],[95,52],[114,40]].map(q=>P(q[0],q[1])).join(",")})`;e.appendChild(g);
+  for(const zc of [56,86]){const l=document.createElement("div");l.className="pillar";l.style.cssText=`position:absolute;left:${zc*S}px;top:${(60-55)*S}px;width:${1.5*S}px;height:${30*S}px`;e.appendChild(l)}
+  world.appendChild(e)}
+function drawCar(){
+  for(let i=0;i<TOP.length-1;i++){const [z1,y1]=TOP[i],[z2,y2]=TOP[i+1];
+    if(i>=1&&i<=2)continue;                                   // the hatch is drawn open instead
+    panel(i===6?"glassp":(i===3||i===4||i===5)?"roofp":"bodyp",z1,y1,z2,y2,i>=3&&i<=6?62:70)}
+  panel("bodyp hatchp",12,55,-6,84,62).textContent="hatch, open";
+  panel("glassp",10.5,58,-4,81,50);
+  side(-35);side(35);
+  panel("lamp",0.2,31,0.2,37,9,-29.5);panel("lamp",0.2,31,0.2,37,9,29.5);
+  panel("pipe",0.2,10,0.2,13,7,-20);panel("pipe",0.2,10,0.2,13,7,20);
+  cuboid("seat",6,20,30,-15,-1.25,-33.5);cuboid("seat",6,20,30,15,-1.25,-33.5);
+  for(const zr of [31,134.5])for(const x of [-35.6,35.6]){const e=document.createElement("div");e.className="wheel";const d=26*S;
+    e.style.cssText=`width:${d}px;height:${d}px;margin:${-d/2}px 0 0 ${-d/2}px;transform:translate3d(${x*S}px,${wy(13)}px,${wz(zr)}px) rotateY(90deg)`;world.appendChild(e)}
+}
+function best(h,w,d){const dims=[h,w,d],P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];let r=null;
+  for(const p of P){const L=dims[p[0]],W=dims[p[1]],H=dims[p[2]];if(W>CAR.W||H>CAR.H)continue;
+    const over=Math.max(0,L-CAR.L);if(!r||over<r.over)r={L,W,H,over}}
+  return r}
+function draw(){world.innerHTML="";const k=unit==='cm'?1/2.54:1,h=(+hI.value||1)*k,w=(+wI.value||1)*k,d=(+dI.value||1)*k,v=document.getElementById("verdict");
+  if(showCar)drawCar();
+  cuboid("car",CAR.L,CAR.W,CAR.H,0,0,0,"hatch");
+  const r=best(h,w,d);
+  if(r&&r.over===0){cuboid("item ok",r.L,r.W,r.H,0,-(CAR.H-r.H)/2,(CAR.L-r.L)/2,"fits");v.className="ok";v.textContent=`✓ Fits with the hatch closed. It lies ${U(r.L)} long, ${U(r.W)} wide, ${U(r.H)} high. Spare room: ${U(CAR.L-r.L)} long, ${U(CAR.W-r.W)} wide, ${U(CAR.H-r.H)} high.`}
+  else if(r&&r.over<=OUT){cuboid("item bad",r.L,r.W,r.H,0,-(CAR.H-r.H)/2,(CAR.L-r.L)/2,"sticks out");v.className="bad";v.textContent=`✗ Not with the hatch closed. It sticks out ${U(r.over)}, so the hatch must stay open and tied down.`}
+  else{const L=Math.max(h,w,d),m=[h,w,d].sort((a,b)=>a-b);cuboid("item bad",L,m[1],m[0],0,-(CAR.H-m[0])/2,(CAR.L-L)/2,"too big");v.className="bad";
+    v.textContent=r?`✗ Does not fit. It is ${U(r.over)} too long even lying down.`:`✗ Does not fit. It is too wide or too deep for the space (limit ${U(CAR.W)} wide, ${U(CAR.H)} high) whichever way it lies.`}
+  world.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+let unit='in';const U=v=>`${(+v).toFixed(1).replace(/\.0$/,'')} in (${Math.round(v*2.54)} cm)`;
+const hI=document.getElementById("h"),wI=document.getElementById("w"),dI=document.getElementById("d");
+[hI,wI,dI].forEach(e=>e.addEventListener("input",draw));
+PRE.forEach(([n,h,w,d])=>{const b=document.createElement("button");const c=x=>Math.round(x*2.54);b.textContent=`${n}: ${h} × ${w} × ${d} in (${c(h)} × ${c(w)} × ${c(d)} cm)`;b.onclick=()=>{const m=unit==='cm'?2.54:1;hI.value=+(h*m).toFixed(1);wI.value=+(w*m).toFixed(1);dI.value=+(d*m).toFixed(1);draw()};document.getElementById("presets").appendChild(b)});
+const st=document.getElementById("stage");let drag=null;
+st.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];st.setPointerCapture(e.pointerId)});
+st.addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.5;rx=Math.max(-85,Math.min(10,rx-(e.clientY-drag[1])*.5));drag=[e.clientX,e.clientY];world.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`});
+st.addEventListener("pointerup",()=>drag=null);
+const ub=document.getElementById('unitbtn');ub.onclick=()=>{const m=unit==='in'?2.54:1/2.54;unit=unit==='in'?'cm':'in';[hI,wI,dI].forEach(e=>e.value=+(e.value*m).toFixed(1));ub.textContent=unit==='in'?'Type sizes in centimetres':'Type sizes in inches';draw()};
+const cb=document.getElementById("carbtn");cb.onclick=()=>{showCar=!showCar;S=showCar?2.7:5;cb.textContent=showCar?"Hide the car":"Show the car";cb.setAttribute("aria-pressed",showCar);draw()};
+draw();
+</script>
+</body>
+</html>
